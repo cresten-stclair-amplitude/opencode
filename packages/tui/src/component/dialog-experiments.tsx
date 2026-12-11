@@ -47,6 +47,11 @@ export const experiments: Experiment[] = [
     description: "Inline video, a fullscreen media viewer and picture-in-picture",
     flag: "rich_media",
   },
+  {
+    id: "turn-timestamps",
+    title: "Turn timestamps",
+    description: "Show the local date and time on prompts and replies in the transcript",
+  },
 ]
 
 export function DialogExperiments() {

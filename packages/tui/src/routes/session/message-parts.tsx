@@ -240,6 +240,21 @@ export function TextPart(props: {
           fg={theme.markdown.text}
           bg={theme.background.base}
         />
+        {/* Text accompanying tool calls has no assistant footer. Use the time the text finished streaming,
+            since a tool can keep the step open long after the update appeared. */}
+        <Show
+          when={
+            ctx.config.experimental?.["turn-timestamps"] &&
+            (props.message.finish === "tool-calls" || props.message.finish === "unknown") &&
+            props.message.content.findLast((part) => part.type === "text" && part.text.trim()) === props.part
+          }
+        >
+          <text fg={theme.text.muted}>
+            {Locale.timestamp(
+              props.message.time.streamed ?? props.message.time.completed ?? props.message.time.created,
+            )}
+          </text>
+        </Show>
       </box>
       <SessionMedia match={inPart(props.message.id, props.partID)} />
     </Show>

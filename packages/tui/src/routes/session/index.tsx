@@ -2301,6 +2301,12 @@ function AssistantFooter(props: { message: SessionMessageAssistant }) {
       <AssistantRetry retry={props.message.retry} />
       <box paddingLeft={3} marginTop={props.message.retry || (props.message.error && !interrupted()) ? 1 : 0}>
         <text>
+          <Show when={config.data.experimental?.["turn-timestamps"]}>
+            <span style={{ fg: theme.text.muted }}>
+              {props.message.time.completed === undefined ? "Started " : ""}
+              {Locale.timestamp(props.message.time.completed ?? props.message.time.created)} ·{" "}
+            </span>
+          </Show>
           <span style={{ fg: props.message.error ? theme.text.muted : local.agent.color(props.message.agent) }}>
             {Locale.titlecase(props.message.agent)}
           </span>
@@ -2697,6 +2703,9 @@ function UserMessage(props: { message: SessionMessageUser }) {
           backgroundColor={hover() ? theme.decrease(theme.background.raised.base) : theme.background.raised.base}
           flexShrink={0}
         >
+          <Show when={ctx.config.experimental?.["turn-timestamps"]}>
+            <text fg={theme.text.muted}>{Locale.timestamp(props.message.time.created)}</text>
+          </Show>
           <FindText
             part={{ messageID: props.message.id, partID: "message", text: props.message.text }}
             fg={theme.text.base}

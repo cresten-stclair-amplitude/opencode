@@ -16,6 +16,20 @@ export function datetime(input: number): string {
   return `${localTime} · ${localDate}`
 }
 
+const turnClock = new Intl.DateTimeFormat(undefined, {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  second: "2-digit",
+  timeZoneName: "short",
+})
+
+export function timestamp(input: number): string {
+  return turnClock.format(input)
+}
+
 export function number(num: number): string {
   // 999950+ would round to "1000.0K"
   if (num >= 999950) {
